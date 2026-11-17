@@ -29,7 +29,19 @@ export default function GuidesIndexPage() {
         {guides.map((guide) => (
           <Link href={`/guides/${guide.slug}`} key={guide.slug} className="block group">
             <div className="bg-white dark:bg-slate-900 rounded-3xl border border-gray-100 dark:border-slate-800 p-8 shadow-sm hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] transition-all duration-300 transform group-hover:-translate-y-1">
-              <div className="text-sm text-primary font-medium mb-3">{new Date(guide.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</div>
+              <div className="flex flex-wrap items-center gap-2 text-sm text-primary font-medium mb-3">
+                <time dateTime={guide.date}>
+                  {new Date(guide.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+                </time>
+                {guide.readTime && (
+                  <>
+                    <span className="text-gray-400">•</span>
+                    <span className="text-gray-500 dark:text-gray-400">{guide.readTime}</span>
+                  </>
+                )}
+                <span className="text-gray-400">•</span>
+                <span className="text-gray-500 dark:text-gray-400">{guide.author || 'What If Universe'}</span>
+              </div>
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-3 group-hover:text-primary transition-colors">{guide.title}</h2>
               <p className="text-gray-600 dark:text-gray-400 text-lg leading-relaxed">{guide.description}</p>
             </div>

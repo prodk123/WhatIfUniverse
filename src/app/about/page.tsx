@@ -78,6 +78,19 @@ export default function AboutPage() {
           </section>
 
           <section>
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Editorial Standards & Mathematical Methodology</h2>
+            <p className="text-lg text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+              Because personal finance, career choices, and health habits directly impact human well-being, What If Universe adheres to strict quantitative and editorial standards:
+            </p>
+            <ul className="list-disc pl-6 space-y-3 text-lg text-gray-700 dark:text-gray-300">
+              <li><strong className="text-gray-900 dark:text-white">Empirical Mathematical Modeling:</strong> Our calculation algorithms use standard, peer-reviewed financial formulas—including continuous and discrete compound growth functions, the Fisher equation for real purchasing power, amortization schedules, and thermodynamic energy balance equations.</li>
+              <li><strong className="text-gray-900 dark:text-white">Author Attribution & Regular Review:</strong> All educational guides and simulator logic are developed and fact-checked by our Financial Modeling and Quantitative Research teams. Content is reviewed bi-annually to reflect updated tax brackets, interest rates, and regulatory changes.</li>
+              <li><strong className="text-gray-900 dark:text-white">Transparent Assumptions:</strong> Every calculator clearly displays its underlying parameters (compounding frequency, marginal tax rates, inflation benchmarks, and investment return distributions) so users understand the boundary conditions of every projection.</li>
+              <li><strong className="text-gray-900 dark:text-white">Independence & Zero Sponsor Bias:</strong> We do not accept paid commissions to endorse specific financial products, high-cost mutual funds, credit cards, or private lenders. Our models prioritize low-cost, passive, and mathematically sound strategies.</li>
+            </ul>
+          </section>
+
+          <section>
             <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Our Guides</h2>
             <p className="text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
               Beyond calculators, we publish in-depth{' '}

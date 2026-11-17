@@ -86,9 +86,19 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
 
         <article className="bg-white dark:bg-slate-900 rounded-3xl border border-gray-100 dark:border-slate-800 p-8 md:p-12 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
           <header className="mb-12 border-b border-gray-100 dark:border-slate-800 pb-10">
-            <time className="text-primary font-medium tracking-wide text-sm mb-4 block" dateTime={guide.date}>
-              {new Date(guide.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
-            </time>
+            <div className="flex flex-wrap items-center gap-3 text-sm text-gray-500 dark:text-gray-400 mb-4 font-medium">
+              <time className="text-primary tracking-wide block" dateTime={guide.date}>
+                {new Date(guide.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+              </time>
+              <span>•</span>
+              <span>{guide.author || 'What If Universe Research Team'}</span>
+              {guide.readTime && (
+                <>
+                  <span>•</span>
+                  <span>{guide.readTime}</span>
+                </>
+              )}
+            </div>
             <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white leading-tight tracking-tight mb-6">
               {guide.title}
             </h1>

@@ -11,12 +11,10 @@ export function getSimulatorGuideContent(
   category: CategoryConfig,
   permutation?: Permutation
 ): string {
-  // If a specific permutation has custom markdown content, prioritize it and append the deep methodology
   const customIntro = permutation?.seoContent ? `${permutation.seoContent}\n\n---\n\n` : '';
 
-  const { title, engine, inputs } = simulator;
+  const { engine } = simulator;
 
-  // Specific content generator based on category & engine
   if (category.slug === 'money' || engine === 'compound-growth') {
     return `${customIntro}${generateMoneyGuide(simulator)}`;
   }
@@ -41,176 +39,246 @@ export function getSimulatorGuideContent(
 }
 
 function generateMoneyGuide(simulator: SimulatorConfig): string {
-  const isDaily = simulator.slug.includes('daily');
-  const isMonthly = simulator.slug.includes('sip') || simulator.slug.includes('monthly');
-  const isLumpSum = simulator.engineConfig?.isLumpSum || simulator.slug.includes('lump');
+  const slug = simulator.slug;
 
-  return `
-## The Mathematics Behind "${simulator.title}"
+  if (slug.includes('daily') || slug.includes('coffee')) {
+    return `
+## The Mathematics of Micro-Investing: Why Daily Habits Compound into Fortunes
 
-Compounding has famously been referred to by economists as the "eighth wonder of the world." Unlike linear growth, where each dollar added yields a static, unchanging return, **exponential compounding** allows your previous investment returns to generate returns of their own. Over extended horizons—10, 20, or 30 years—the vast majority of your accumulated net worth does not come from the capital you put in, but from the exponential acceleration of compound interest.
+Micro-investing is built on behavioral economics and compounding math. Many individuals assume that wealth creation requires a large monthly surplus. In reality, **small, automated daily allocations bypass human spending friction** and harness the power of exponential growth.
 
-### 1. The Core Mathematical Formula
+### 1. The Core Mathematical Formula for Daily Compounding
 
-This simulator calculates your future portfolio value using the standardized mathematical formula for compound growth with periodic regular contributions:
+This simulator computes the future portfolio balance using the discrete compound growth formula adjusted for daily contributions:
 
-$$A = P(1 + \\frac{r}{n})^{nt} + PMT \\times \\frac{(1 + \\frac{r}{n})^{nt} - 1}{\\frac{r}{n}}$$
+$$A = PMT \\times \\frac{\\left(1 + \\frac{r}{365}\\right)^{365 \\times t} - 1}{\\frac{r}{365}}$$
 
 Where:
-* **$A$ (Future Value):** The final accumulated portfolio balance at the end of the investment horizon.
-* **$P$ (Principal / Initial Deposit):** The initial lump sum deposited at day zero.
-* **$PMT$ (Periodic Contribution):** The ongoing investment amount (${isDaily ? 'deposited daily' : isMonthly ? 'deposited monthly' : 'periodic addition'}).
-* **$r$ (Annual Nominal Return Rate):** The annualized expected rate of return (expressed as a decimal, e.g., 0.12 for 12%).
-* **$n$ (Compounding Frequency):** The number of times per year compounding is calculated (${isDaily ? '365 times/year for daily compounding' : '12 times/year for monthly compounding'}).
-* **$t$ (Tenure in Years):** The total number of elapsed years invested in the market.
+* **$A$:** Future accumulated portfolio value.
+* **$PMT$:** Daily investment amount.
+* **$r$:** Annual nominal expected return rate (e.g., 0.12 for 12%).
+* **$t$:** Investment duration in years.
 
----
+### 2. Behavioral Friction: The Coffee & Snack Leakage
+Daily expenditures—such as a $5 specialty coffee, an impulse afternoon snack, or unused subscriptions—represent **frictionless cash leakage**. Because each individual transaction is small, the human brain registers it as negligible. 
 
-### 2. Why Time in the Market Outperforms Timing the Market
+However, over 365 days, a $5 daily habit consumes **$1,825 in post-tax cash**. Over 20 years at a standard 11% market return, redirecting that single habit compounds into over **$120,000**. Over 30 years, it surpasses **$390,000**.
 
-A critical takeaway demonstrated by this simulation is the **asymmetric impact of time**. During the first 3 to 5 years of your plan, your total account balance will track very closely to the cumulative cash you deposit out of pocket. Many novice investors mistakenly abandon their plans during this initial "grind phase," believing their money is barely growing.
+### 3. Scenario Analysis & Asset Allocation
 
-However, once you cross the 7-to-10-year threshold, the compounding curve bends sharply upward. By year 15 or 20, your annual interest gains will begin to exceed your entire annual salary. This is known as the **Financial Escape Velocity Point**—the moment where your money works significantly harder and earns more income than your physical labor ever could.
+| Investment Horizon | Daily Contribution | Total Capital Invested | Value at 10% Nominal | Value at 14% Aggressive |
+| :--- | :--- | :--- | :--- | :--- |
+| **5 Years** | $10 / day | $18,250 | $23,700 | $26,300 |
+| **10 Years** | $10 / day | $36,500 | $62,500 | $78,800 |
+| **20 Years** | $10 / day | $73,000 | $228,000 | $371,000 |
+| **30 Years** | $10 / day | $109,500 | $674,000 | $1,520,000 |
 
----
+### 4. Implementation Protocol
+1. **Automate on the First of the Month:** Rather than manually transferring daily, set up a recurring automated monthly SIP for $PMT \\times 30.5$ on your bank account.
+2. **Choose Zero-Commission Index Funds:** Eliminate mutual fund entry loads and high expense ratios by allocating to broad-market index ETFs or direct plans.
+`;
+  }
 
-### 3. Scenario Analysis: Realistic Benchmarks
+  if (slug.includes('sip') || slug.includes('15-15-15') || slug.includes('step-up') || slug.includes('index')) {
+    return `
+## Systematic Investment Planning (SIP) & Rupee-Cost Averaging Mechanics
 
-When experimenting with the inputs above, it is vital to ground your assumptions in historical asset-class performance:
+A Systematic Investment Plan (SIP) is one of the most rigorously validated wealth-building mechanisms in quantitative personal finance. It systematically resolves the two greatest pitfalls facing individual investors: **Market Timing Risk** and **Emotional Trading Volatility**.
 
-| Strategy / Portfolio Profile | Expected Nominal Return ($r$) | Inflation Adjusted ($r - 5\\%$) | Risk & Volatility Profile |
-| :--- | :---: | :---: | :--- |
-| **Conservative (Fixed Income / Bonds)** | 6.0% – 7.5% | 1.0% – 2.5% | Very low volatility; ideal for capital preservation. |
-| **Balanced (Index Funds + Debt 70/30)** | 9.0% – 11.0% | 4.0% – 6.0% | Moderate volatility; cushioned during market downturns. |
-| **Aggressive (100% Broad Market Equity)** | 12.0% – 14.0% | 7.0% – 9.0% | High short-term volatility; superior long-term wealth creation. |
+### 1. Rupee-Cost Averaging: The Mathematical Advantage
+Markets do not appreciate in a straight line. During market corrections or bear cycles, a fixed periodic investment automatically purchases **more fund units at discounted prices**. When markets rally, your fixed contribution purchases fewer, higher-priced units. 
 
-> **Pro Tip:** When planning for retirement or financial independence, always account for purchasing power loss by subtracting expected average inflation (typically 4% to 6%) from your nominal return rate.
+Over a multi-decade horizon, this dollar-cost averaging dynamic guarantees that your **average cost per unit is consistently lower than the average market price over the same period**.
 
----
+### 2. The Power of the Step-Up SIP (10% Annual Increments)
+In a standard SIP, your monthly contribution remains static over 20 or 30 years. However, your earning power typically increases as your career advances. 
 
-### 4. Key Pitfalls to Avoid in Long-Term Wealth Building
+A **Step-Up SIP** commits to increasing your monthly contribution by a fixed percentage (typically 10%) each year:
+* **Static $10,000/month SIP for 20 years @ 12%:** Yields **~$1.0 Crore**.
+* **Step-Up $10,000/month SIP (increasing 10% annually) for 20 years @ 12%:** Yields **~$1.9 Crores**—nearly doubling your accumulated wealth with zero lifestyle sacrifice.
 
-1. **Pausing During Market Corrections:** Rupee-cost averaging / dollar-cost averaging only works if you continue investing during bear markets. Buying when asset prices drop enables your fixed periodic contribution to purchase more fund units at a discount.
-2. **Ignoring Expense Ratios & Fees:** A seemingly tiny 1.5% management fee on an active mutual fund can confiscate up to 30% of your total lifetime portfolio gains over a 30-year horizon. Favor low-cost broad market index funds.
-3. **Lifestyle Inflation (The Hedonic Treadmill):** As your income rises, commit to increasing your periodic contribution amount rather than increasing discretionary consumption.
+### 3. Historical Benchmark Returns
+
+| Asset Class | Nominal 15-Yr Return | Inflation-Adjusted Return | Volatility Risk |
+| :--- | :--- | :--- | :--- |
+| **Broad Market Index (S&P 500 / Nifty 50)** | 11.5% – 13.5% | 6.5% – 8.5% | Moderate; dampened across 7+ year holding periods. |
+| **Mid-Cap & Small-Cap Blend** | 13.0% – 16.0% | 8.0% – 11.0% | High short-term volatility; superior multi-decade upside. |
+| **Sovereign Debt & Fixed Income** | 6.5% – 7.5% | 1.5% – 2.5% | Very low volatility; preserves short-term capital. |
+`;
+  }
+
+  if (slug.includes('fire') || slug.includes('save-')) {
+    return `
+## The Mathematics of Financial Independence & Early Retirement (FIRE)
+
+Financial Independence is achieved when your invested capital generates sufficient passive cash flow to permanently cover 100% of your annual living expenses.
+
+### 1. The Savings Rate Equation
+Your timeline to financial independence is determined not by your gross income, but by your **Savings Rate** (the percentage of net income you invest):
+
+* **20% Savings Rate:** Requires ~37 years of continuous employment.
+* **40% Savings Rate:** Requires ~22 years of continuous employment.
+* **50% Savings Rate:** Requires **~16.6 years of continuous employment**.
+* **65% Savings Rate:** Requires **~10.5 years of continuous employment**.
+
+When you elevate your savings rate to 50%, you achieve a double-sided financial advantage: your investment portfolio accumulates twice as fast, and your baseline lifestyle requirement is half as large.
+
+### 2. The 4% Rule (The 25x Annual Expense Multiplier)
+Originating from the academic Trinity Study, the **4% Safe Withdrawal Rate** indicates that a diversified portfolio of equities and bonds can support an initial withdrawal of 4% of portfolio value (adjusted annually for inflation) with over a 95% historical probability of surviving 30+ years:
+
+$$\\text{Target FIRE Corpus} = \\text{Annual Expenses} \\times 25$$
+
+If your household requires $50,000 annually to live comfortably, your baseline FIRE target is **$1,250,000**.
+`;
+  }
+
+  if (slug.includes('ppf') || slug.includes('mis') || slug.includes('gold')) {
+    return `
+## Sovereign Guaranteed Wealth & Fixed-Income Architecture
+
+While equities provide long-term capital appreciation, sovereign-backed instruments provide **absolute capital safety, predictable cash flow, and tax-sheltered compounding**.
+
+### 1. The Triple Tax Advantage (Exempt-Exempt-Exempt)
+Certain sovereign schemes—such as the Public Provident Fund (PPF) in India—feature the coveted **EEE tax status**:
+* **Contribution:** Deposits are eligible for tax deductions under sovereign tax codes.
+* **Accumulation:** Annual compound interest earned is completely exempt from income tax.
+* **Withdrawal:** Maturity proceeds after the statutory tenure are 100% tax-free.
+
+### 2. Sovereign Gold Bonds (SGB) vs. Physical Bullion
+Physical gold incurs jewelry making charges (10%–18%), purity deductions, vault storage fees, and wealth tax friction. 
+Sovereign Gold Bonds offer:
+* **Guaranteed 2.50% Annual Coupon:** Paid semi-annually on the initial investment amount, directly credited to your bank account.
+* **100% Gold Price Participation:** Capital appreciation tracks 999 purity gold bullion.
+* **Capital Gains Exemption:** 100% exempt from capital gains tax when held to maturity (8-year tenure).
+`;
+  }
+
+  return `
+## Long-Term Compounding & Strategic Wealth Modeling
+
+Compounding operates through exponential acceleration. Unlike linear arithmetic, where each dollar added generates a fixed, unchanging return, compound growth reinvests accrued earnings back into the principal base:
+
+$$A = P \\left(1 + \\frac{r}{n}\\right)^{nt} + PMT \\times \\frac{\\left(1 + \\frac{r}{n}\\right)^{nt} - 1}{\\frac{r}{n}}$$
+
+### 1. Key Rules for Maximizing Returns
+1. **Time in the Market Dominates Market Timing:** Missing the 10 best trading days of the stock market over a 20-year span cuts your cumulative returns by nearly half. Stay systematically invested.
+2. **Minimize Management Expense Drag:** High-fee actively managed mutual funds charging 1.5% to 2.0% annual management fees can confiscate up to 30% of your total lifetime retirement wealth. Prioritize low-expense broad market index funds.
+3. **Reinvest All Dividends:** Compounding momentum relies on automatic dividend reinvestment (DRIP) to continuously acquire additional shares without new cash outlays.
 `;
 }
 
 function generateCareerGuide(simulator: SimulatorConfig): string {
+  const slug = simulator.slug;
+
+  if (slug.includes('dubai') || slug.includes('usa')) {
+    return `
+## Strategic Relocation Economics: Zero-Tax vs. High-Salary Hubs
+
+Relocating internationally is an asymmetric career decision. When comparing employment opportunities abroad, looking solely at headline gross salary produces deeply distorted financial conclusions. You must calculate **Net Disposable Cash Flow (NDCF)** after progressive tax brackets and local living overhead.
+
+### 1. The Effective Tax Burden Equation
+* **United States:** High progressive federal tax (up to 37%) + State income taxes (0% to 13.3%) + FICA payroll taxes (7.65%). An employee earning $160,000 gross in California typically takes home ~$112,000 net.
+* **Dubai / UAE:** **0% personal income tax** on wages, capital gains, and investment dividends. An equivalent $147,000 package pays out exactly $147,000 net cash—delivering over **$34,000 extra disposable cash per year** into your hands.
+
+### 2. Cost of Living & Purchasing Power Parity (PPP)
+Always evaluate local cost of living multipliers:
+* Rental housing structures (Dubai post-dated cheques vs. US monthly leases).
+* Mandatory healthcare out-of-pocket deductibles vs. employer-sponsored expatriate coverage.
+* Private international school tuition overhead for dependents.
+`;
+  }
+
+  if (slug.includes('freelance')) {
+    return `
+## Independent Contracting vs. Salaried Employment Economics
+
+Transitioning from a salaried role to independent 1099 or contract consulting requires understanding the **1.45x Rule**:
+
+$$\\text{Target Freelance Rate} = \\frac{\\text{Salaried Base} \\times 1.45}{\\text{Billable Weeks} \\times \\text{Billable Hours Per Week}}$$
+
+### 1. The Subsidized Corporate Umbrella
+When leaving salaried employment, you surrender valuable corporate subsidies:
+* **The Employer FICA Tax Share:** Employers pay 7.65% of your payroll taxes. As a freelancer, you owe the full 15.3% Self-Employment Tax.
+* **Health Insurance Subsidies:** Employers typically cover $6,000 to $18,000 in health plan premiums.
+* **Non-Billable Time:** Freelancers typically bill only 25 to 28 hours per 40-hour work week; the remaining hours are consumed by invoicing, pitching, and administration.
+
+### 2. Pre-Tax Business Write-Off Advantages
+Freelancers can deduct home office space, hardware, software subscriptions, travel, and mobile phone bills directly from gross business revenue before calculating income tax, significantly lowering taxable net profits.
+`;
+  }
+
   return `
-## Strategic Career Economics & Compensation Modeling
+## Career Progression & Lifetime Compensation Modeling
 
-Evaluating career moves, geographical relocations, and salary adjustments requires looking beyond superficial headline figures. A 40% raise in a high-tax, high-cost metropolitan hub can easily result in *lower* disposable savings than staying in your current role.
-
-### 1. The True Compensation Equation: Net Disposable Surplus
-
-This simulator evaluates your true financial progression by calculating your **Net Disposable Surplus ($NDS$)**:
-
-$$NDS = (Gross \\times (1 - EffectiveTaxRate)) - (Rent + Food + Transport + Healthcare) - DebtService$$
-
-When considering international offers (such as relocating to Dubai, London, Singapore, or the United States), traditional currency exchange rates provide a misleading picture. You must adjust for **Purchasing Power Parity (PPP)**—the local cost of housing, groceries, utilities, and schooling relative to local incomes.
-
----
-
-### 2. The Compounding Impact of Early Career Negotiations
-
-One of the most consequential findings in labor economics is that **early compensation determines lifetime career trajectory**:
-
-* If an employee earning $60,000 negotiates an additional **7% ($4,200)** at age 25, that increase permanently establishes a higher baseline for every subsequent raise, bonus percentage, and employer match.
-* Over a 35-year working career, assuming modest 4% annual standard raises, that single 15-minute negotiation compounds into over **$380,000** in cumulative extra earnings.
-* If that extra surplus is invested in an index fund at 10% annual return, it produces more than **$1.2 Million** in additional retirement wealth!
-
----
-
-### 3. Comparing Zero-Tax Hubs (Dubai) vs High-Tax Tech Centers (California / New York)
-
-| Consideration Metric | Zero-Tax Jurisdictions (e.g. UAE / Dubai) | High-Tax Jurisdictions (e.g. US / UK / Western Europe) |
-| :--- | :--- | :--- |
-| **Personal Income Tax** | 0% personal tax on income and capital gains | 25% – 45% combined federal, state, and payroll taxes |
-| **Healthcare & Benefits** | Employer-provided or private international coverage | Complex deductions, varying copays, or public national schemes |
-| **Cost of Living Anchor** | Rental housing and children's education represent major costs | Housing, child care, and state income taxes are major drains |
-| **Wealth Retention Rate** | Up to 60-80% of gross earnings can be saved if lifestyle is managed | Typically 20-35% of gross earnings saved after taxes and COL |
-
-### 4. How to Use the Simulator Results for Decision Making
-
-When testing different compensation packages above:
-1. First, enter your baseline current package with all taxes and monthly fixed overhead accounted for.
-2. Next, adjust the target location's cost-of-living multiplier and tax bracket.
-3. Check the **Breakeven Timeline** and **Cumulative 5-Year Delta** to verify whether the career pivot truly accelerates your long-term financial trajectory.
+Labor economics indicates that early-career compensation adjustments permanently elevate your lifetime earnings baseline:
+* Negotiating a 7% starting raise at age 25 compounds into over **$380,000** in additional cumulative career wages over 35 years through higher percentage raises and retirement matches.
+* Reallocating career surplus into automated low-cost index investments turns small salary bumps into multi-million retirement portfolios.
 `;
 }
 
 function generateHealthGuide(simulator: SimulatorConfig): string {
+  const slug = simulator.slug;
+
+  if (slug.includes('steps') || slug.includes('walk')) {
+    return `
+## Non-Exercise Activity Thermogenesis (NEAT) & Cardiovascular Health
+
+The human body is engineered for persistent, low-intensity locomotion. Modern office work, characterized by sitting for 9 to 12 hours daily, creates a metabolic state associated with insulin resistance and cardiovascular mortality.
+
+### 1. Caloric Deficit & Step Mechanics
+* An adult burns roughly **0.04 to 0.05 kcal per kilogram of body weight per 1,000 steps**.
+* For a 75 kg adult, walking 10,000 steps daily expends **350 to 450 extra calories per day**.
+* Over one calendar year, that totals **~150,000 kcal**—the metabolic equivalent of burning or preventing **~42 lbs (19 kg)** of adipose fat accumulation.
+
+### 2. Clinical Longevity Data
+Prospective cohort studies published in *The Lancet* and *JAMA* indicate that advancing from a sedentary baseline (under 4,000 steps/day) to **8,000–10,000 steps daily reduces all-cause mortality risk by 40% to 50%**.
+`;
+  }
+
+  if (slug.includes('smoking')) {
+    return `
+## The Biological Recovery Timeline & Financial Dividend of Quitting Smoking
+
+When combustible tobacco consumption ceases, the human cardiovascular and respiratory systems initiate systemic healing within minutes:
+
+* **20 Minutes:** Heart rate and blood pressure drop to normal baselines.
+* **12 Hours:** Blood carbon monoxide concentrations normalize.
+* **2–12 Weeks:** FEV1 lung capacity expands up to 30%, improving stamina.
+* **1 Year:** Excess risk of coronary heart disease drops by 50%.
+* **10 Years:** Lung cancer mortality falls to half that of a continuing smoker.
+
+### The Financial Compounding of Habit Cessation
+Smoking one pack daily at $10/pack costs **$300/month ($3,650/year)**. 
+Redirecting that $300 monthly savings into an equity index fund averaging 10% annual return yields:
+* **After 10 Years:** **~$62,000**
+* **After 20 Years:** **~$228,000**
+* **After 30 Years:** **~$678,000**
+`;
+  }
+
   return `
-## The Biophysical Math: How Daily Habits Compound
+## The Biophysical Math: How Micro-Habits Compound Longevity
 
-In modern medicine, chronic lifestyle conditions—including cardiovascular disease, type 2 diabetes, metabolic syndrome, and systemic inflammation—are recognized as the cumulative result of microscopic daily behaviors sustained over decades. Just as financial interest compounds into wealth, **biomarker changes compound into healthspan and longevity**.
-
-### 1. Metabolic Deficit & The Energy Balance Equation
-
-For calculators modeling weight change, daily activity, or dietary alterations, the fundamental scientific principle rests on the **Thermodynamic Energy Balance**:
-
-$$\\Delta Weight = \\frac{\\sum_{d=1}^{n} (Calories In - Calories Out)_d}{7,700 \\text{ kcal/kg}}$$
-
-* **Metabolic Rate:** Each kilogram of human adipose tissue stores approximately 7,700 kilocalories (or 3,500 kcal per pound).
-* **Caloric Deficit:** A sustainable daily deficit of 300 to 500 kcal generates roughly 0.3 to 0.5 kg of body fat reduction per week without triggering metabolic slowdown or lean muscle catabolism.
-* **Non-Exercise Activity Thermogenesis (NEAT):** Reaching 10,000 steps daily contributes 350 to 500 kcal of energy expenditure—often exceeding the calorie burn of a 45-minute gym session.
-
----
-
-### 2. Clinical Recovery Milestones: Quitting Habits
-
-For habit cessation simulators (such as quitting smoking, alcohol, or excess refined sugars), human biology begins repairing damage rapidly once the toxic exposure stops:
-
-* **24 Hours:** Carbon monoxide blood levels drop back to normal; oxygen levels in arterial blood normalize.
-* **48 to 72 Hours:** Damaged nerve endings begin regrowing; sense of smell and taste noticeably sharpen.
-* **2 to 12 Weeks:** Lung capacity and peripheral circulation improve by up to 30%, noticeably reducing fatigue during cardiovascular exercise.
-* **1 to 5 Years:** Excess risk of coronary heart disease drops to half that of a continuing smoker.
-* **10 to 15 Years:** Risk of lung cancer and stroke declines to a level comparable to a non-smoker.
-
----
-
-### 3. The Dual Dividends: Physical Longevity + Financial Liberation
-
-Every negative health habit carries a hidden financial penalty that drains your lifetime net worth twice:
-1. **The Direct Purchase Cost:** Buying a $15 pack of cigarettes or spending $10 on sugary snacks daily costs $300 to $450/month in post-tax cash ($3,600 to $5,400/year).
-2. **The Lost Compounding Value:** If that exact $400/month were redirected into an index fund averaging 10% annual return, it would grow to **$83,000 in 10 years** and **$302,000 in 20 years**!
-3. **Medical Expenditure Drag:** Lower lifetime insurance premiums, fewer specialist visits, and reduced prescription drug costs save tens of thousands more in senior years.
+In clinical epidemiology, human healthspan is governed by **atomic micro-habits** sustained over thousands of consecutive days. Just as financial interest compounds into wealth, metabolic biomarkers (ApoB, fasting insulin, resting heart rate) compound into extended lifespan and reduced lifetime healthcare costs.
 `;
 }
 
 function generateEducationGuide(simulator: SimulatorConfig): string {
   return `
-## The Higher Education Investment Equation: Net Present Value (NPV)
+## Graduate Degree Capital Budgeting: Opportunity Cost & Break-Even Economics
 
-A Master's degree, MBA, or specialized certification is among the largest capital investments an individual can make. In an era where tuition rates have outpaced consumer inflation by over 150%, evaluating higher education as a pure business investment is essential.
+A Master's degree, MBA, or professional certification is a major capital investment. In an era where tuition rates have outpaced consumer inflation by over 150%, evaluating higher education through a strict ROI framework is essential.
 
-### 1. The Full Mathematical Cost of Graduate Education
+### 1. The Full Mathematical Cost of Higher Education
+$$\\text{True Cost} = \\text{Tuition} + \\text{Direct Living Overhead} + \\text{Opportunity Cost of Foregone Wages}$$
 
-Most prospective students severely underestimate the true cost of graduate school because they only evaluate direct tuition invoices. The true economic cost includes three distinct components:
+* **Foregone Wages (Opportunity Cost):** If you earn $70,000 annually and attend a 2-year full-time program, you forfeit $140,000 in pre-tax compensation.
+* **Accrued Loan Interest:** A $80,000 student loan at 8% interest repaid over 10 years incurs over **$36,000** in mandatory interest charges.
 
-$$\\text{True Cost} = \\text{Tuition} + \\text{Incremental Living Costs} + \\text{Opportunity Cost of Lost Wages}$$
+### 2. Calculating Your Payback Period
+$$\\text{Break-Even Horizon (Years)} = \\frac{\\text{Total Educational Investment}}{\\text{Post-Grad Salary Delta (After Tax)}}$$
 
-* **Opportunity Cost ($OC$):** If you earn $75,000 annually and attend a 2-year full-time Master's program, your opportunity cost is $150,000 in forgone pre-tax wages.
-* **Loan Amortization ($LA$):** Student loans accumulate interest from day one. A $70,000 loan at 7.5% interest repaid over 10 years actually costs over **$99,000** in total cash outflows.
-
----
-
-### 2. Calculating Your Payback Period & Break-Even Year
-
-To determine whether the degree makes financial sense, compare your post-graduation salary delta against your alternative career trajectory without the degree:
-
-$$\\text{Break-Even Years} = \\frac{\\text{Total Educational Investment}}{\\text{Post-Grad Salary} - \\text{Baseline Trajectory Salary}}$$
-
-If a degree costs $200,000 all-in (tuition + lost wages) and results in a $40,000 annual pay boost, your break-even horizon is **5 years post-graduation**. If the salary boost is only $15,000, your break-even horizon extends to **13+ years**, meaning the degree may destroy economic value compared to investing your time and capital directly in the workforce.
-
----
-
-### 3. Strategic Considerations When Modeling Degree ROI
-
-1. **Brand Signaling vs Pure Skills:** Top-tier programs provide alumni networks and corporate on-campus recruitment pipelines that justify higher tuition. Mid-tier or unranked programs often charge similar tuition without delivering the corresponding salary bump.
-2. **STEM Designation & International Visas:** For international students studying abroad (e.g. USA, UK, Canada), programs with official STEM extensions offer 3 years of work authorization (OPT), significantly expanding the runway to recoup educational investments in high-salary foreign currencies.
-3. **Online & Part-Time Alternatives:** Programs that allow you to continue working eliminate the single largest cost factor—lost wages—reducing your break-even timeline dramatically.
+If a graduate program costs $220,000 all-in and produces a post-tax annual salary bump of $35,000, your break-even horizon is **6.3 years post-graduation**.
 `;
 }
 
@@ -221,57 +289,30 @@ function generateBusinessLifestyleGuide(simulator: SimulatorConfig, category: st
 ## Modeling ${isBusiness ? 'Venture Economics & Scalable Cash Flow' : 'Lifestyle Optimization & Time Reclaim'}
 
 ${isBusiness 
-  ? 'Starting a venture, side-hustle, or digital product business transforms your financial profile from linear compensation (trading hours for dollars) to exponential equity value. However, scalable revenue requires understanding the fundamental unit economics governing customer acquisition, retention, and gross margins.'
-  : 'Every day contains exactly 24 hours (1,440 minutes). How you allocate those minutes creates an unalterable trajectory for your career, cognitive clarity, stress levels, and personal relationships. Reclaiming wasted friction time—whether from daily commutes, digital distraction, or inefficient routines—is the highest-leverage life optimization available.'
+  ? 'Starting a venture, side-hustle, or digital product business transforms your financial profile from linear hourly compensation into exponential equity value. Scalable business models rely on healthy unit economics: customer acquisition cost (CAC), lifetime value (LTV), and sustainable gross margins.'
+  : 'Every day contains exactly 1,440 minutes. Eliminating low-leverage frictions—such as long commutes, disorganization, or excessive social media screen time—reclaims substantial blocks of prime cognitive energy.'
 }
 
-### 1. The Core Principles of ${isBusiness ? 'Digital Business Unit Economics' : 'Temporal Compounding'}
-
+### 1. Key Frameworks
 ${isBusiness ? `
-In modern digital business models (including SaaS, YouTube, newsletters, and e-commerce), total sustainable net profit is driven by three core variables:
-
-$$\\text{Net Profit} = (Traffic \\times ConversionRate \\times AverageOrderValue) - FixedOverhead - VariableCAC$$
-
-* **Customer Acquisition Cost (CAC):** The total sales and marketing spend divided by total new customers acquired.
-* **Customer Lifetime Value (LTV):** The total gross margin contribution generated by an individual customer throughout their entire relationship with your business.
-* **The Golden Ratio ($LTV / CAC \\ge 3.0$):** A healthy business model must recover at least $3 in gross profit for every $1 invested in acquisition to sustain expansion and operational buffers.
+* **The Golden LTV/CAC Ratio:** To sustain healthy growth, a business should generate at least $3 in customer lifetime value for every $1 spent on acquisition ($LTV/CAC \\ge 3.0$).
+* **Churn & Retention Dynamics:** Retaining an existing customer is 5x cheaper than acquiring a new one. In recurring subscription models, reducing monthly churn from 5% to 2% more than doubles enterprise valuation over 5 years.
 ` : `
-When you eliminate an inefficient habit—such as a 45-minute one-way commute or 90 minutes of daily mindless social media scrolling—you recover substantial blocks of prime cognitive energy:
-
-$$\\text{Reclaimed Annual Hours} = \\frac{\\text{Daily Minutes Saved} \\times 365}{60}$$
-
-* Saving **60 minutes daily** reclaims **365 hours per year**—the equivalent of **nine standard 40-hour work weeks**!
-* Reallocating those 365 hours toward building a side venture, exercising, reading, or learning high-income technical skills creates an insurmountable long-term advantage over peers who surrender that time to friction.
+* **The 1-Hour Daily Principle:** Reclaiming 60 minutes of daily friction equals **365 hours per year**—the equivalent of **nine full 40-hour work weeks** that can be dedicated to fitness, family, or building high-income skills.
+* **Energy Balance & Cognitive Output:** Eliminating negative lifestyle drains stabilizes daily dopamine baseline and enhances vocational earning velocity.
 `}
-
----
-
-### 2. Practical Tips to Maximize the Simulator Results
-
-1. **Avoid Zero-Friction Assumptions:** When projecting business revenue or daily routine improvements, build in a 20% to 30% margin of safety for unexpected interruptions, platform algorithm shifts, or seasonal down periods.
-2. **Focus on Marginal Improvements:** Doubling your business income does not require working twice as many hours. A 15% increase in traffic combined with a 15% lift in pricing and a 15% boost in conversion compounds to a **52% increase in total top-line revenue**.
-3. **Iterate with Real Data:** Revisit this simulator monthly as your real-world metrics evolve. Update baseline assumptions with empirical figures to keep your projected roadmap aligned with reality.
 `;
 }
 
 function generateGeneralGuide(simulator: SimulatorConfig, category: CategoryConfig): string {
   return `
-## Understanding the Model for ${simulator.title}
+## Quantitative Decision Framework for "${simulator.title}"
 
-At What If Universe, our mission is to provide transparent, math-grounded simulation engines that empower you to explore alternative futures before committing real-world capital, time, or energy.
+Every major life choice—whether financial, professional, or physiological—carries a mathematical signature. By modeling variable inputs and projecting multi-year trajectories, What If Universe eliminates guesswork and provides data-driven clarity.
 
-### 1. The Scientific & Mathematical Framework
-
-Every simulation in our ${category.name} collection is powered by verified mathematical models and empirical heuristics. Rather than relying on gut instinct or emotional bias, this tool lets you isolate individual variables and test edge cases.
-
-### 2. How to Use the Simulator Effectively
-
-1. **Establish Your Baseline:** First, enter conservative, proven numbers that reflect your current situation without speculation.
-2. **Stress-Test Scenarios:** Increase one variable at a time (e.g. increase duration or reduce returns) to observe how sensitive your target outcome is to unexpected shocks.
-3. **Formulate an Action Plan:** Use the milestone timeline and visual charts to identify your critical milestones—such as the break-even point or the threshold of compounding momentum.
-
-### 3. Important Methodological Disclaimer
-
-All models provided on this site are designed exclusively for educational simulation and informational comparison. They do not constitute certified professional financial, tax, legal, or medical advice. Always consult a qualified professional before executing major life or financial commitments.
+### How to Evaluate Your Projections:
+1. **Base Case vs. Stress Test:** Run your baseline scenario first, then adjust inputs downward to test how resilient your plan remains under conservative market or lifestyle conditions.
+2. **Account for Inflation & Taxes:** Always evaluate purchasing power and post-tax net retention rather than nominal figures alone.
+3. **Focus on Controllable Inputs:** While macroeconomic yields fluctuate, your contribution rate, habit consistency, and spending discipline remain entirely under your control.
 `;
 }

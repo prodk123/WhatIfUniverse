@@ -33,14 +33,17 @@ By starting early, even a small SIP of $5,000 per month can grow into Crores ove
   'max-out-ppf': [
     {
       permutationSlug: 'what-is-ppf',
-      title: 'What is Roth IRA? | Public Provident Fund Calculator',
-      description: 'Learn about the Public Provident Fund (Roth IRA), its 15-year lock-in period, and calculate your tax-free returns.',
-      h1: 'Public Provident Fund (Roth IRA) Explained',
+      title: 'What is PPF? | Public Provident Fund Calculator',
+      description: 'Learn about the Public Provident Fund (PPF), its 15-year lock-in period, tax exemptions, and calculate your compounding returns.',
+      h1: 'Public Provident Fund (PPF) Explained',
       seoContent: `
-## What is the Roth IRA?
-The **Public Provident Fund (Roth IRA)** is a long-term, government-backed savings scheme in India. It comes with a mandatory 15-year lock-in period, making it ideal for retirement planning or children's education.
+## What is the Public Provident Fund (PPF)?
+The **Public Provident Fund (PPF)** is a premier long-term, government-backed savings instrument in India. It comes with a statutory 15-year tenure, making it an exceptional disciplined vehicle for retirement planning, wealth accumulation, and family long-term goals.
 
-Like the EPF, the Roth IRA enjoys the coveted **EEE tax status**, meaning your deposits, interest, and maturity amount are entirely tax-free. The maximum you can invest in a Roth IRA account is $1.5 Lakhs per financial year.
+Backed by sovereign guarantee, the PPF offers absolute safety of principal and interest. Furthermore, PPF enjoys the coveted **Exempt-Exempt-Exempt (EEE) tax status**:
+* **Contribution Phase:** Deposits up to ₹1.5 Lakhs per financial year are eligible for deduction under Section 80C.
+* **Accumulation Phase:** The annual compounded interest earned is completely exempt from income tax.
+* **Maturity Phase:** The entire maturity withdrawal amount is 100% tax-free.
       `,
       defaultOverrides: {}
     }
@@ -48,19 +51,19 @@ Like the EPF, the Roth IRA enjoys the coveted **EEE tax status**, meaning your d
   'post-office-mis': [
     {
       permutationSlug: 'what-is-pomis',
-      title: 'What is Post Office Bonds? | POMIS Calculator',
-      description: 'Learn how the Post Office Monthly Income Scheme (POMIS) works, its interest rate, and calculate your monthly payouts.',
-      h1: 'What is Post Office Bonds (POMIS)?',
+      title: 'What is POMIS? | Post Office Monthly Income Scheme Calculator',
+      description: 'Learn how the Post Office Monthly Income Scheme (POMIS) works, current interest rates, and calculate your guaranteed monthly payouts.',
+      h1: 'What is the Post Office Monthly Income Scheme (POMIS)?',
       seoContent: `
 ## What is POMIS?
-The **Post Office Monthly Income Scheme (POMIS)** is a government-backed savings scheme in India that allows you to invest a lump sum amount and earn a fixed interest rate, which is paid out to you every single month.
+The **Post Office Monthly Income Scheme (POMIS)** is a sovereign-backed investment scheme administered by the Department of Posts in India. It enables individuals to deposit a lump sum amount and receive a predictable, fixed monthly income stream.
 
-### Key Benefits
-* **Guaranteed Returns:** Since it's backed by the Government of India, your capital is 100% secure.
-* **Monthly Cash Flow:** It provides a reliable, fixed monthly income, making it highly popular among retirees.
-* **Lock-in Period:** The scheme has a 5-year lock-in period, though premature withdrawal is allowed with a small penalty.
+### Core Features & Advantages
+* **Sovereign Capital Security:** Backed directly by the Government of India, rendering credit and default risk essentially zero.
+* **Disciplined Monthly Cash Flow:** Provides steady monthly income directly credited into your savings account, ideal for retirees or conservative planners.
+* **Tenure and Liquidity:** The scheme carries a 5-year tenure. Early withdrawals are permitted after 1 year with nominal pre-closure adjustments.
 
-Use the calculator above to see exactly how much monthly income your lump sum deposit will generate.
+Use the interactive calculator above to evaluate how much dependable monthly income your lump sum deposit will generate.
       `,
       defaultOverrides: {}
     }
@@ -68,19 +71,19 @@ Use the calculator above to see exactly how much monthly income your lump sum de
   'gold-bonds': [
     {
       permutationSlug: 'what-is-sgb',
-      title: 'What are Sovereign Gold Bonds (Gold ETF)? | Gold ETF Calculator',
-      description: 'Understand Sovereign Gold Bonds, how they offer 2.5% extra interest over physical gold, and their tax benefits.',
-      h1: 'What are Sovereign Gold Bonds (Gold ETF)?',
+      title: 'What are Sovereign Gold Bonds (SGB)? | SGB Calculator',
+      description: 'Understand Sovereign Gold Bonds, how they generate 2.5% annual sovereign interest over physical gold, and their tax exemptions.',
+      h1: 'What are Sovereign Gold Bonds (SGB)?',
       seoContent: `
 ## What are Sovereign Gold Bonds?
-**Sovereign Gold Bonds (SGBs)** are government securities denominated in grams of gold. They are issued by the Reserve Bank of India (RBI) on behalf of the Government of India. They offer a superior alternative to holding physical gold.
+**Sovereign Gold Bonds (SGBs)** are government-guaranteed debt securities denominated in grams of physical gold. Issued by the Reserve Bank of India (RBI) on behalf of the Government of India, SGBs represent a superior, cost-effective alternative to purchasing physical bullion or coins.
 
-### Why SGBs are Better Than Physical Gold
-1. **Extra Interest:** You earn a fixed **2.5% annual interest** on the initial investment amount, paid semi-annually, on top of the capital appreciation of gold. Physical gold pays no interest.
-2. **Zero Making Charges:** You don't pay the 10-15% making charges associated with gold jewelry.
-3. **Tax-Free Capital Gains:** If you hold the bond until maturity (8 years), the capital gains tax on the gold appreciation is completely exempt.
+### Why SGBs Outperform Physical Gold
+1. **Guaranteed Annual Coupon:** Investors receive an additional **2.50% annual interest payout** calculated on the initial nominal investment value, paid semi-annually, on top of pure gold price appreciation.
+2. **Zero Making Charges & No Storage Risk:** Eliminates goldsmith making charges (10%–18%), purity deductions, locker fees, and theft risk.
+3. **Complete Capital Gains Tax Exemption:** When held until full maturity (8-year tenure), individual investors enjoy a 100% exemption on long-term capital gains tax.
 
-Use the calculator above to compare the incredible ROI difference between buying physical gold vs investing in SGBs.
+Use the calculator above to model the compound wealth disparity between holding physical gold versus investing in Sovereign Gold Bonds.
       `,
       defaultOverrides: {}
     }
