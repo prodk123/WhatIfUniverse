@@ -2,6 +2,8 @@ import { guides } from '@/config/guides';
 import Link from 'next/link';
 import { Breadcrumb } from '@/components/ui/Breadcrumb';
 
+export const dynamic = 'force-static';
+
 export const metadata = {
   title: 'Guides & Resources | What If Universe',
   description: 'Learn how to make the best life decisions with math-backed formulas and ROI calculators.',

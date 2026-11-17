@@ -6,6 +6,9 @@ import { SimulatorPage } from '@/components/simulator/SimulatorPage';
 import type { Metadata } from 'next';
 import { siteConfig } from '@/config/site';
 
+export const dynamic = 'force-static';
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   const params: { slug: string; permutation: string }[] = [];
   for (const simulator of simulators) {

@@ -9,6 +9,9 @@ import { siteConfig } from '@/config/site';
 import { AdSlot } from '@/components/layout/AdSlot';
 import { autoLinkText } from '@/lib/seo-linker';
 
+export const dynamic = 'force-static';
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return guides.map((guide) => ({
     slug: guide.slug,
@@ -125,6 +128,16 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                 strong: ({node, ...props}) => <strong className="font-bold text-gray-900 dark:text-white" {...props} />,
                 em: ({node, ...props}) => <em className="italic text-gray-800 dark:text-gray-200" {...props} />,
                 blockquote: ({node, ...props}) => <blockquote className="border-l-4 border-primary pl-4 italic text-gray-600 dark:text-gray-400 my-6 bg-gray-50 dark:bg-slate-800/50 py-3 pr-4 rounded-r-lg" {...props} />,
+                table: ({node, ...props}) => (
+                  <div className="overflow-x-auto my-8 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-sm">
+                    <table className="w-full text-left border-collapse text-sm md:text-base" {...props} />
+                  </div>
+                ),
+                thead: ({node, ...props}) => <thead className="bg-gray-50 dark:bg-slate-800/70 border-b border-gray-200 dark:border-slate-700 text-gray-900 dark:text-white font-semibold" {...props} />,
+                tbody: ({node, ...props}) => <tbody className="divide-y divide-gray-100 dark:divide-slate-800 text-gray-700 dark:text-gray-300" {...props} />,
+                tr: ({node, ...props}) => <tr className="hover:bg-gray-50/50 dark:hover:bg-slate-800/30 transition-colors" {...props} />,
+                th: ({node, ...props}) => <th className="px-5 py-4 font-bold text-gray-900 dark:text-white" {...props} />,
+                td: ({node, ...props}) => <td className="px-5 py-4 leading-relaxed" {...props} />,
                 a: ({ node, href, children, ...props }) => {
                   if (href?.startsWith('/embed/')) {
                     const embedSlug = href.replace('/embed/', '');

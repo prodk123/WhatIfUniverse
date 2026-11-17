@@ -48,9 +48,8 @@ export function SimulatorPage({ simulator, category, permutation, isEmbed = fals
           setCurrency(simBaseCurrency);
         }
       } else if (isEmbed) {
-        // Embeds without a specific currency should reset to INR base
-        // to avoid inheriting a stale currency from localStorage
-        const baseCurrency = currencies.find(c => c.code === 'INR');
+        // Embeds without a specific currency should reset to USD base
+        const baseCurrency = currencies.find(c => c.code === 'USD');
         if (baseCurrency && baseCurrency.code !== currency.code) {
           setCurrency(baseCurrency);
         }
@@ -64,11 +63,6 @@ export function SimulatorPage({ simulator, category, permutation, isEmbed = fals
   // Initialize defaults
   useEffect(() => {
     const initialInputs: Record<string, number | string> = {};
-    const simBaseCode = simulator.defaultCurrencyCode || 'INR';
-    const simBaseCurrency = currencies.find(c => c.code === simBaseCode) || currencies[0];
-    
-    // Scale default values from simBaseCurrency to current global currency if NOT locked
-    const multiplier = simulator.isCurrencyLocked ? 1 : (simBaseCurrency.rateToBase / currency.rateToBase);
 
     simulator.inputs.forEach((input) => {
       let val = Number(input.defaultValue);
@@ -78,8 +72,24 @@ export function SimulatorPage({ simulator, category, permutation, isEmbed = fals
         val = Number(permutation.defaultOverrides[input.name]);
       }
       
-      if ((input.prefix === '₹' || input.prefix === '$' || input.prefix === 'AED') && !simulator.isCurrencyLocked) {
-        val = Math.round(val * multiplier);
+      let inputBaseCode = simulator.defaultCurrencyCode || 'USD';
+      if (input.prefix && (input.prefix.includes('₹') || input.prefix === 'Rs' || input.prefix === 'INR')) {
+        inputBaseCode = 'INR';
+      } else if (input.prefix && (input.prefix.includes('$') || input.prefix === 'USD')) {
+        inputBaseCode = 'USD';
+      } else if (input.prefix && (input.prefix.includes('AED') || input.prefix === 'Dirham')) {
+        inputBaseCode = 'AED';
+      }
+
+      const inputBaseCurrency = currencies.find(c => c.code === inputBaseCode) || currencies[0];
+      const convMultiplier = simulator.isCurrencyLocked ? 1 : (inputBaseCurrency.rateToBase / currency.rateToBase);
+
+      if (input.prefix && !simulator.isCurrencyLocked) {
+        if (inputBaseCurrency.code === currency.code) {
+          val = Number(input.defaultValue);
+        } else {
+          val = Math.max(1, Math.round(val * convMultiplier));
+        }
       }
       initialInputs[input.name] = val.toString();
     });

@@ -45,6 +45,56 @@ const nextConfig: NextConfig = {
         destination: '/embed/masters-in-dubai',
         permanent: true,
       },
+      {
+        source: '/simulator/invest-50-daily',
+        destination: '/simulator/invest-10-daily',
+        permanent: true,
+      },
+      {
+        source: '/simulator/invest-100-daily',
+        destination: '/simulator/invest-10-daily',
+        permanent: true,
+      },
+      {
+        source: '/embed/invest-50-daily',
+        destination: '/embed/invest-10-daily',
+        permanent: true,
+      },
+      {
+        source: '/embed/invest-100-daily',
+        destination: '/embed/invest-10-daily',
+        permanent: true,
+      },
+      {
+        source: '/simulator/mba-roi',
+        destination: '/simulator/get-mba',
+        permanent: true,
+      },
+      {
+        source: '/embed/mba-roi',
+        destination: '/embed/get-mba',
+        permanent: true,
+      },
+      {
+        source: '/simulator/quit-sugar',
+        destination: '/simulator/cut-sugar',
+        permanent: true,
+      },
+      {
+        source: '/embed/quit-sugar',
+        destination: '/embed/cut-sugar',
+        permanent: true,
+      },
+      {
+        source: '/simulator/freelance-vs-salaried',
+        destination: '/simulator/freelance-fulltime',
+        permanent: true,
+      },
+      {
+        source: '/embed/freelance-vs-salaried',
+        destination: '/embed/freelance-fulltime',
+        permanent: true,
+      },
     ];
   },
 };
