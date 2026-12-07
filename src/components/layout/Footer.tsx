@@ -23,22 +23,13 @@ export function Footer() {
             <p className="mt-4 text-gray-600 dark:text-gray-400 text-sm max-w-md leading-relaxed">
               {siteConfig.description}
             </p>
-            <p className="mt-4 text-sm text-gray-600 dark:text-gray-400">
-              Contact:{' '}
-              <a href={`mailto:${siteConfig.contactEmail}`} className="text-primary hover:underline font-medium">
-                {siteConfig.contactEmail}
-              </a>
-            </p>
             <div className="mt-4 flex items-center gap-4">
-              <a
-                href={siteConfig.social.twitterUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="What If Universe on X"
+              <Link
+                href="/contact"
                 className="text-gray-500 hover:text-primary transition-colors text-sm font-medium"
               >
-                X (Twitter)
-              </a>
+                Send Feedback
+              </Link>
               <span className="text-gray-300 dark:text-slate-700">•</span>
               <a
                 href={siteConfig.social.githubUrl}

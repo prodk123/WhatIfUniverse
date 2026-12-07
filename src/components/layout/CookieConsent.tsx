@@ -58,7 +58,7 @@ export function CookieConsent() {
         <button
           type="button"
           onClick={() => handleChoice('all')}
-          className="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-primary hover:opacity-90 transition-opacity"
+          className="px-4 py-2 rounded-xl text-xs font-semibold bg-gray-900 text-white dark:bg-white dark:text-slate-950 hover:opacity-90 transition-opacity"
         >
           Accept All
         </button>

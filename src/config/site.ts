@@ -13,10 +13,7 @@ export const siteConfig = {
     bottom: process.env.NEXT_PUBLIC_ADSENSE_SLOT_BOTTOM || '',
   },
   gaMeasurementId: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || '',
-  contactEmail: 'contact@what-if-universe.com',
   social: {
-    twitter: '@whatifuniverse',
-    twitterUrl: 'https://x.com/whatifuniverse',
     githubUrl: 'https://github.com/prodk123/WhatIfUniverse',
   },
 } as const;

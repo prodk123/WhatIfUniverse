@@ -19,8 +19,7 @@ export default function Home() {
     '@type': 'Organization',
     name: siteConfig.name,
     url: siteConfig.url,
-    email: siteConfig.contactEmail,
-    sameAs: [siteConfig.social.twitterUrl, siteConfig.social.githubUrl],
+    sameAs: [siteConfig.social.githubUrl],
   };
 
   const websiteJsonLd = {

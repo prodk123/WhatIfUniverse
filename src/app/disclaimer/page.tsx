@@ -76,11 +76,7 @@ export default function DisclaimerPage() {
               5. Questions
             </h2>
             <p className="text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
-              If you notice a mathematical error or have questions about this Disclaimer, please email us at{' '}
-              <a href={`mailto:${siteConfig.contactEmail}`} className="text-primary hover:underline">
-                {siteConfig.contactEmail}
-              </a>{' '}
-              or reach out via our{' '}
+              If you notice a mathematical error or have questions about this Disclaimer, please reach out via our{' '}
               <Link href="/contact" className="text-primary hover:underline">
                 Contact &amp; Support page
               </Link>
