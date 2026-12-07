@@ -71,6 +71,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.3,
+    },
+    {
+      url: `${siteConfig.url}/disclaimer`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.3,
+    },
+    {
+      url: `${siteConfig.url}/site-map`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.5,
     }
   );
 

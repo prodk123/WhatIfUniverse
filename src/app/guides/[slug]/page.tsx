@@ -152,7 +152,17 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                       </span>
                     );
                   }
-                  return <a href={href} className="text-primary font-medium hover:underline decoration-primary/50 underline-offset-4 transition-all" {...props}>{children}</a>;
+                  const isExternal = href?.startsWith('http');
+                  return (
+                    <a
+                      href={href}
+                      className="text-primary font-medium hover:underline decoration-primary/50 underline-offset-4 transition-all"
+                      {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                      {...props}
+                    >
+                      {children}
+                    </a>
+                  );
                 }
               }}
             >

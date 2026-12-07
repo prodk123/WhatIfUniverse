@@ -151,6 +151,51 @@ export function HomeFeatures() {
         </div>
       </section>
 
+      {/* Quantitative Decision Modeling & Methodology */}
+      <article className="bg-white dark:bg-slate-900 rounded-3xl p-8 md:p-12 border border-gray-100 dark:border-slate-800 shadow-sm">
+        <div className="max-w-3xl mx-auto space-y-6">
+          <h2 className="text-3xl font-extrabold text-gray-900 dark:text-white tracking-tight">
+            Why Quantitative Decision Modeling Beats Guesswork
+          </h2>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+            Most major life decisions—whether taking on six figures of graduate student debt, relocating to a tax-free hub like Dubai, choosing between renting and buying real estate, or committing to a daily micro-investing habit—are made using rough mental math or anecdotal advice. Human intuition struggles to intuitively grasp exponential compounding, progressive marginal tax brackets, and multi-year opportunity costs.
+          </p>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+            <strong>What If Universe</strong> bridges that gap by turning complex financial, career, health, and business equations into transparent, real-time interactive simulations. Instead of static spreadsheets or generic blog summaries, each simulator lets you test your exact salary, savings rate, loan interest, or lifestyle variables across 5-year to 40-year horizons.
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
+            <div className="p-5 rounded-2xl bg-gray-50 dark:bg-slate-800/60 border border-gray-100 dark:border-slate-700/60">
+              <h3 className="font-bold text-gray-900 dark:text-white mb-2">Capital Budgeting &amp; Opportunity Cost</h3>
+              <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                Our education and career engines (such as{' '}
+                <Link href="/simulator/masters-in-usa" className="text-primary hover:underline font-medium">Master&apos;s in USA ROI</Link>{' '}
+                and{' '}
+                <Link href="/simulator/move-to-dubai" className="text-primary hover:underline font-medium">Move to Dubai</Link>)
+                explicitly account for foregone salary, loan amortization, and progressive tax deltas rather than looking at sticker prices alone.
+              </p>
+            </div>
+            <div className="p-5 rounded-2xl bg-gray-50 dark:bg-slate-800/60 border border-gray-100 dark:border-slate-700/60">
+              <h3 className="font-bold text-gray-900 dark:text-white mb-2">Compounding &amp; Habit Trajectory</h3>
+              <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                Our wealth and longevity models (such as{' '}
+                <Link href="/simulator/fire-number" className="text-primary hover:underline font-medium">FIRE Number</Link>,{' '}
+                <Link href="/simulator/invest-10-daily" className="text-primary hover:underline font-medium">Daily Micro-Investing</Link>, and{' '}
+                <Link href="/simulator/walk-10000-steps" className="text-primary hover:underline font-medium">10,000 Steps Daily</Link>)
+                demonstrate how small daily habits compound into life-changing financial and health outcomes.
+              </p>
+            </div>
+          </div>
+          <div className="pt-2 flex flex-wrap gap-4 text-sm font-semibold">
+            <Link href="/about" className="text-primary hover:underline">
+              Read our Editorial &amp; Mathematical Methodology →
+            </Link>
+            <Link href="/disclaimer" className="text-gray-600 dark:text-gray-400 hover:text-primary hover:underline">
+              View Educational Disclaimer →
+            </Link>
+          </div>
+        </div>
+      </article>
+
       {/* Frequently Asked Questions */}
       <section className="max-w-4xl mx-auto">
         <div className="text-center mb-12">

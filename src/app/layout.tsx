@@ -7,6 +7,7 @@ import { Analytics } from '@/components/layout/Analytics';
 import { CurrencyProvider } from '@/context/CurrencyContext';
 import { ThemeProvider } from '@/context/ThemeProvider';
 import { PageTransition } from '@/components/layout/PageTransition';
+import { CookieConsent } from '@/components/layout/CookieConsent';
 
 export const metadata: Metadata = {
   title: {
@@ -61,6 +62,7 @@ export default function RootLayout({
               </PageTransition>
               <Footer />
             </div>
+            <CookieConsent />
             <Analytics />
           </CurrencyProvider>
         </ThemeProvider>

@@ -118,8 +118,12 @@ export default function PrivacyPolicyPage() {
           <section>
             <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">10. Contact Us</h2>
             <p className="text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
-              If you have any questions or feedback about this Privacy Policy, please reach out via our{' '}
-              <a href="/contact" className="text-primary hover:underline">Feedback page</a>{' '}
+              If you have any questions or feedback about this Privacy Policy, please email us directly at{' '}
+              <a href={`mailto:${siteConfig.contactEmail}`} className="text-primary hover:underline">
+                {siteConfig.contactEmail}
+              </a>
+              , reach out via our{' '}
+              <a href="/contact" className="text-primary hover:underline">Contact page</a>{' '}
               or submit an issue on our public{' '}
               <a href="https://github.com/prodk123/WhatIfUniverse" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">GitHub repository</a>.
             </p>
