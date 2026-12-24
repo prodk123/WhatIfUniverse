@@ -17,15 +17,18 @@ export async function generateStaticParams() {
 
 // Embed pages are iframed copies of a simulator — don't index them
 // separately; point canonical back to the main simulator page.
-export const metadata: Metadata = {
-  robots: {
-    index: false,
-    follow: false,
-  },
-  alternates: {
-    canonical: `${siteConfig.url}/simulator`,
-  },
-};
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const resolvedParams = await params;
+  return {
+    robots: {
+      index: false,
+      follow: false,
+    },
+    alternates: {
+      canonical: `${siteConfig.url}/simulator/${resolvedParams.slug}`,
+    },
+  };
+}
 
 export default async function EmbedSimulatorPage({ params }: { params: Promise<{ slug: string }> }) {
   const resolvedParams = await params;

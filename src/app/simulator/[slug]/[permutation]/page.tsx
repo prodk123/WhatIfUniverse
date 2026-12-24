@@ -43,8 +43,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: permutation.title,
     description: permutation.description,
+    robots: {
+      index: false,
+      follow: true,
+    },
     alternates: {
-      canonical: `${siteConfig.url}/simulator/${simulator.slug}/${permutation.permutationSlug}`,
+      canonical: `${siteConfig.url}/simulator/${simulator.slug}`,
     },
     openGraph: {
       title: permutation.title,

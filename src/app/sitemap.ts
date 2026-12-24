@@ -2,7 +2,6 @@ import { MetadataRoute } from 'next';
 import { siteConfig } from '@/config/site';
 import { categories } from '@/config/categories';
 import { simulators } from '@/config/simulators';
-import { simulatorPermutations } from '@/config/permutations';
 import { guides } from '@/config/guides';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -31,19 +30,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.9,
     });
-
-    // Add permutations for this simulator
-    const perms = simulatorPermutations[simulator.slug];
-    if (perms) {
-      perms.forEach((perm) => {
-        routes.push({
-          url: `${siteConfig.url}/simulator/${simulator.slug}/${perm.permutationSlug}`,
-          lastModified: new Date(),
-          changeFrequency: 'weekly',
-          priority: 0.8,
-        });
-      });
-    }
   });
 
   // Add static pages

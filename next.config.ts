@@ -26,6 +26,12 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.what-if-universe.com' }],
+        destination: 'https://what-if-universe.com/:path*',
+        permanent: true,
+      },
+      {
         source: '/simulator/masters-usa',
         destination: '/simulator/masters-in-usa',
         permanent: true,
